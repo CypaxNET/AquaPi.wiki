@@ -22,3 +22,12 @@ To update the repository any time later type
 Test if it works:  
 `gpio -v` -  should say something like "_This Raspberry Pi supports user-level GPIO access._"  
 `gpio readall` - should display a table of all GPIOs
+
+# Install Apache2
+1. `sudo apt-get install apache2`
+1. `sudo apt-get install php`
+1. `sudo a2enmod cgid`
+1. `sudo service apache2 restart`
+
+
+
