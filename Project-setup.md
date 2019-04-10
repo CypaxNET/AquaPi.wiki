@@ -4,14 +4,12 @@
 # Clone repository
 1. `cd ~`
 1. `git clone https://github.com/CypaxNET/AquaPi.git`
+1. `cd ~/AquaPi`
 1. `git checkout origin/develop`
-1. `cd git_submodules/common_docu/`
-1. `git checkout origin/develop`
-1. `cd ../..`
-1. `cd git_submodules/wiringPi/`
-1. `git checkout origin/master`
-1. `cd ../..`
-1. `git pull --recurse-submodules`
+1. `git submodule update --init --recursive`
+
+To update the repository any time later type  
+`git pull --recurse-submodules origin develop`
 
 # Install qt packages
 1. `sudo apt-get install qt5-default qt5-qmake libegl1-mesa libgles2-mesa`
