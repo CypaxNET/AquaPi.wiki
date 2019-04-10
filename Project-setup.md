@@ -42,5 +42,7 @@ then
 
 # Configure backend service
 1. `sudo nano /etc/rc.local`
-    * Add to file `sudo ~/AquaPi/code/aquaBackend/aquaBackend > /dev/null 2>&1 &` and save (Ctrl+o)
+    * Add to the end of the file but before the `exit 0` the following line  
+      `sudo ~/AquaPi/code/aquaBackend/aquaBackend > /dev/null 2>&1 &`  
+      and save (Ctrl+o)
 1. `sudo reboot`
