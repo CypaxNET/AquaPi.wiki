@@ -23,11 +23,24 @@ Test if it works:
 `gpio -v` -  should say something like "_This Raspberry Pi supports user-level GPIO access._"  
 `gpio readall` - should display a table of all GPIOs
 
+# Compile and deploy
+1. In ~/AquaPi type  
+`make`  
+then  
+`make install`
+
 # Install Apache2
 1. `sudo apt-get install apache2`
 1. `sudo apt-get install php`
 1. `sudo a2enmod cgid`
 1. `sudo service apache2 restart`
 
+## Configuration
+1. `sudo nano /etc/apache2/sites-enabled/000-default.conf`  
+    * Change `DocumentRoot` to `/var/www` and save (Ctrl+o)
+1. `sudo service apache2 restart`
 
-
+# Configure backend service
+1. `sudo nano /etc/rc.local`
+    * Add to file `sudo ~/AquaPi/code/aquaBackend/aquaBackend > /dev/null 2>&1 &` and save (Ctrl+o)
+1. `sudo reboot`
