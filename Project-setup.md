@@ -41,8 +41,10 @@ then
 1. `sudo service apache2 restart`
 
 # Configure backend service
-1. `sudo nano /etc/rc.local`
-    * Add to the end of the file but before the `exit 0` the following line  
-      `sudo ~/AquaPi/code/aquaBackend/aquaBackend > /dev/null 2>&1 &`  
-      and save (Ctrl+o)
-1. `sudo reboot`
+```
+cd ~/AquaPi/  
+sudo cp aquaBackend.service /etc/systemd/system/aquaBackend.service  
+sudo chmod 644 /etc/systemd/system/aquaBackend.service  
+sudo systemctl enable aquaBackend.service  
+sudo reboot
+```
