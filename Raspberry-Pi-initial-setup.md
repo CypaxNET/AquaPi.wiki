@@ -14,7 +14,7 @@ Usually the password rules would prevent you from choosing such a short password
 1. Select appropriate locale and keyboard layout in the localization options
 1. Now go to the interface options and enable SSH so you will be able to access the RasPi remotely without HDMI monitor and keyboard in the future
 1. Go to the advanced options and select _expand filesystem_
-1. Also in the advanced options, reduce the amount of memory for the GPU to somewhat 32MB
+1. Also in the advanced options, reduce the amount of memory for the GPU to 16 MB
 1. Finally run the raspi-config update
 1. Time for a reboot (`sudo reboot`)
 1. Login again and run  
