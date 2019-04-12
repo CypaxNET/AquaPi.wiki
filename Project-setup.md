@@ -2,11 +2,13 @@
 1. In the console enter `sudo apt-get install git`
 
 # Clone repository
-1. `cd ~`
-1. `git clone https://github.com/CypaxNET/AquaPi.git`
-1. `cd ~/AquaPi`
-1. `git checkout origin/develop`
-1. `git submodule update --init --recursive`
+```
+cd ~
+git clone https://github.com/CypaxNET/AquaPi.git
+cd ~/AquaPi/
+git checkout origin/develop
+git submodule update --init --recursive
+```
 
 To update the repository any time later type  
 `git pull --recurse-submodules origin develop`
@@ -24,16 +26,19 @@ Test if it works:
 `gpio readall` - should display a table of all GPIOs
 
 # Compile and deploy
-1. In ~/AquaPi type  
-`make`  
-then  
-`make install`
+```
+cd ~/AquaPi/  
+make
+make install
+```
 
 # Install Apache2
-1. `sudo apt-get install apache2`
-1. `sudo apt-get install php`
-1. `sudo a2enmod cgid`
-1. `sudo service apache2 restart`
+```
+sudo apt-get install apache2
+sudo apt-get install php
+sudo a2enmod cgid
+sudo service apache2 restart
+````
 
 ## Configuration
 1. `sudo nano /etc/apache2/sites-enabled/000-default.conf`  
@@ -42,9 +47,9 @@ then
 
 # Configure backend service
 ```
-cd ~/AquaPi/  
-sudo cp aquaBackend.service /etc/systemd/system/aquaBackend.service  
-sudo chmod 644 /etc/systemd/system/aquaBackend.service  
-sudo systemctl enable aquaBackend.service  
+cd ~/AquaPi/
+sudo cp aquaBackend.service /etc/systemd/system/aquaBackend.service
+sudo chmod 644 /etc/systemd/system/aquaBackend.service
+sudo systemctl enable aquaBackend.service
 sudo reboot
 ```
