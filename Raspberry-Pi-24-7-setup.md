@@ -12,6 +12,7 @@ echo "bcm2835_wdt" | sudo tee -a /etc/modules
 
 ## Edit the config file
 `sudo nano /etc/watchdog.conf`
+
 Uncomment the following lines:
 ```ini
 watchdog-device        = /dev/watchdog
