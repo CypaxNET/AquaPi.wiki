@@ -32,3 +32,13 @@ WantedBy=multi-user.target
 sudo systemctl enable watchdog.service
 sudo systemctl start watchdog.service
 ```
+# Move log files to USB device
+
+## Auto-mount USB devices
+1. `sudo apt-get install usbmount`
+1. `sudo nano /etc/usbmount/usbmount.conf`
+    * change `FS_MOUNTOPTIONS=""` to `FS_MOUNTOPTIONS="-fstype=vfat,gid=users,dmask=0007,fmask=0117"`
+1. `sudo nano /lib/systemd/system/systemd-udevd.service`
+    * change `MountFlags=slave` to `MountFlags=shared`
+1. `sudo reboot`
+
